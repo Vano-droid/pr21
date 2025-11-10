@@ -37,4 +37,18 @@ close.onclick=()=>modal.style.display="none";
 prev.onclick=()=>{
     current=(current-1+photos.length)%photos.length;
     openModal(current);
-}
+};
+next.onclick=()=>{
+    current=(current+1)%photos.length;
+    openModal(current);
+};
+modal.onclick=e=>{
+ if(e.target===modal)modal.style.display='none';   
+};
+document.addEventListener('keydown',e=>{
+   if(modal.style.display=="flex"){
+       if(e.key==="ArrowLeft")prev.click();
+       if(e.key==="ArrowRight")next.click();
+       if(e.key==="Escape")close.click();
+   } 
+});
